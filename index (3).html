@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Percorsi di Storia — un progetto GUSCIO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Work+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --corten:#A6532C;
+    --corten-dark:#6E3A1E;
+    --coral:#F0705A;
+    --stone:#302C28;
+    --parchment:#F3ECE0;
+    --parchment-deep:#E8DECB;
+    --sage:#54655B;
+    --bone:#FBF8F2;
+    --line:#D8CBB3;
+    --max:1180px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--parchment);
+    color:var(--stone);
+    font-family:'Work Sans', sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'Gloock', serif; font-weight:400; letter-spacing:0.01em;}
+  .mono{font-family:'JetBrains Mono', monospace;}
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 32px;}
+  a{color:inherit;}
+  img{max-width:100%; display:block;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:22px 32px;
+    mix-blend-mode:difference;
+    color:#fff;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+  }
+  nav .brand{font-weight:500;}
+  nav .brand span{color:var(--coral);}
+  nav .links{display:flex; gap:28px;}
+  nav .links a{text-decoration:none; opacity:0.8; transition:opacity .2s;}
+  nav .links a:hover{opacity:1;}
+  @media (max-width:720px){ nav .links{display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex; align-items:flex-end;
+    overflow:hidden;
+    background:#1c1712;
+  }
+  .hero img{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+    opacity:0.55;
+    filter:saturate(0.9) contrast(1.05);
+    transform:scale(1.02);
+  }
+  .hero::after{
+    content:"";
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(20,15,10,0.15) 0%, rgba(20,15,10,0.55) 55%, rgba(15,11,8,0.92) 100%);
+  }
+  .hero-content{position:relative; z-index:2; padding:0 32px 80px; width:100%;}
+  .hero-eyebrow{
+    color:var(--coral);
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    margin-bottom:18px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .hero-eyebrow::before{content:""; width:22px; height:1px; background:var(--coral); display:inline-block;}
+  .hero h1{
+    color:var(--bone);
+    font-size:clamp(48px, 9vw, 118px);
+    line-height:0.95;
+    letter-spacing:0.01em;
+    max-width:900px;
+  }
+  .hero-sub{
+    color:#D9CFBE;
+    font-size:17px;
+    max-width:480px;
+    margin-top:22px;
+    font-weight:300;
+  }
+  .hero-meta{
+    margin-top:48px;
+    display:flex; gap:40px; flex-wrap:wrap;
+    border-top:1px solid rgba(255,255,255,0.15);
+    padding-top:22px;
+    max-width:900px;
+  }
+  .hero-meta div{font-family:'JetBrains Mono', monospace; font-size:11px; color:#B8AC94; letter-spacing:0.05em;}
+  .hero-meta strong{display:block; color:var(--bone); font-size:13px; margin-top:4px; font-family:'Work Sans'; font-weight:500;}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:120px 0;}
+  .section-head{max-width:640px; margin-bottom:64px;}
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--corten);
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    margin-bottom:14px;
+  }
+  .section-head h2{font-size:clamp(30px,4vw,44px); line-height:1.1;}
+  .section-head p{margin-top:18px; color:#5C544A; font-size:16px; max-width:560px;}
+
+  /* ---------- IDEA (manifesto) ---------- */
+  .idea{background:var(--stone); color:var(--bone);}
+  .idea .eyebrow{color:var(--coral);}
+  .idea-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:80px; align-items:start;}
+  @media (max-width:860px){ .idea-grid{grid-template-columns:1fr; gap:48px;} }
+  .idea p.lead{font-size:20px; font-weight:300; color:#E9E1D2; max-width:520px;}
+  .idea p.lead + p{margin-top:18px; color:#B9AF9C; font-size:15px; max-width:520px;}
+  .manifesto-chain{
+    display:flex; flex-direction:column; gap:0;
+    border-left:1px solid rgba(255,255,255,0.15);
+    padding-left:28px;
+  }
+  .manifesto-chain span{
+    font-family:'Gloock', serif;
+    font-size:22px;
+    color:var(--bone);
+    padding:10px 0;
+    display:block;
+  }
+  .manifesto-chain span:not(:last-child){border-bottom:1px solid rgba(255,255,255,0.08);}
+  .manifesto-chain span em{color:var(--coral); font-style:normal;}
+
+  /* ---------- TECNICO / blueprint ---------- */
+  .tecnico{background:var(--parchment);}
+  .tecnico-grid{display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;}
+  @media (max-width:860px){ .tecnico-grid{grid-template-columns:1fr;} }
+  .blueprint-frame{
+    border:1px solid var(--line);
+    background:#1c2632;
+    padding:10px;
+  }
+  .blueprint-frame img{filter:contrast(1.02);}
+  .fisso-var{display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:8px;}
+  .fv-card{background:var(--bone); border:1px solid var(--line); padding:26px 24px;}
+  .fv-card h4{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--corten); margin-bottom:14px;
+  }
+  .fv-card ul{list-style:none;}
+  .fv-card li{
+    font-size:14px; color:#4A4339; padding:8px 0;
+    border-top:1px solid var(--line);
+  }
+  .fv-card li:first-child{border-top:none;}
+
+  /* ---------- TAPPE ---------- */
+  .tappe{background:var(--parchment-deep);}
+  .card-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:2px; background:var(--line);}
+  @media (max-width:900px){ .card-grid{grid-template-columns:1fr;} }
+  .site-card{
+    background:var(--bone);
+    position:relative;
+    display:flex; flex-direction:column;
+    min-height:520px;
+  }
+  .site-card .img-slot{
+    height:260px; position:relative; overflow:hidden;
+    background:var(--stone);
+  }
+  .site-card .img-slot img{width:100%; height:100%; object-fit:cover;}
+  .site-card .img-slot.placeholder{
+    display:flex; align-items:center; justify-content:center;
+    background:
+      repeating-linear-gradient(135deg, #2a2521, #2a2521 10px, #322c26 10px, #322c26 20px);
+  }
+  .site-card .img-slot.placeholder span{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px; color:#B8AC94; letter-spacing:0.08em;
+    text-transform:uppercase; text-align:center; padding:0 24px;
+  }
+  .site-tag{
+    position:absolute; top:16px; left:16px;
+    background:var(--corten); color:var(--bone);
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px; letter-spacing:0.06em;
+    padding:5px 10px;
+  }
+  .site-body{padding:28px 26px 32px; display:flex; flex-direction:column; flex:1;}
+  .site-body h3{font-size:23px; margin-bottom:10px;}
+  .site-body .status{
+    font-family:'JetBrains Mono', monospace; font-size:10.5px;
+    text-transform:uppercase; letter-spacing:0.08em;
+    color:var(--sage); margin-bottom:14px;
+  }
+  .site-body p{font-size:14.5px; color:#5C544A; flex:1;}
+  .site-body blockquote{
+    margin-top:16px; padding-left:14px;
+    border-left:2px solid var(--coral);
+    font-style:italic; font-size:14px; color:#4A4339;
+  }
+  .site-note{
+    margin-top:16px; font-size:11.5px; color:#8A7F6C;
+    font-family:'JetBrains Mono', monospace;
+  }
+
+  /* ---------- PERCORSO (timeline) ---------- */
+  .percorso{background:var(--stone); color:var(--bone);}
+  .percorso .eyebrow{color:var(--coral);}
+  .trail{position:relative; margin-top:40px; padding-left:36px;}
+  .trail::before{
+    content:""; position:absolute; left:6px; top:6px; bottom:6px; width:1px;
+    background:linear-gradient(to bottom, var(--coral), rgba(255,255,255,0.12));
+  }
+  .stop{position:relative; padding-bottom:38px;}
+  .stop:last-child{padding-bottom:0;}
+  .stop::before{
+    content:""; position:absolute; left:-36px; top:4px;
+    width:13px; height:13px; border-radius:50%;
+    background:var(--stone); border:2px solid var(--coral);
+  }
+  .stop.done::before{background:var(--coral);}
+  .stop-row{display:flex; align-items:baseline; gap:16px; flex-wrap:wrap;}
+  .stop-num{font-family:'JetBrains Mono', monospace; font-size:12px; color:#B8AC94;}
+  .stop h4{font-size:19px; font-family:'Gloock', serif; font-weight:400;}
+  .stop .badge{
+    font-family:'JetBrains Mono', monospace; font-size:10px;
+    text-transform:uppercase; letter-spacing:0.08em;
+    padding:3px 8px; border:1px solid rgba(255,255,255,0.25); color:#C9BFA9;
+  }
+  .stop.done .badge{border-color:var(--coral); color:var(--coral);}
+  .stop p{color:#B9AF9C; font-size:14px; margin-top:6px; max-width:520px;}
+
+  /* ---------- SCALA / IMPLEMENTAZIONE ---------- */
+  .scala{background:var(--parchment);}
+  .scala-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:0; border:1px solid var(--line);}
+  @media (max-width:860px){ .scala-grid{grid-template-columns:1fr;} }
+  .scala-step{
+    padding:40px 32px;
+    border-right:1px solid var(--line);
+    position:relative;
+  }
+  .scala-grid .scala-step:last-child{border-right:none;}
+  .scala-step .lvl{
+    font-family:'JetBrains Mono', monospace; font-size:11px;
+    color:var(--corten); letter-spacing:0.08em; text-transform:uppercase;
+    margin-bottom:10px;
+  }
+  .scala-step h4{font-size:24px; margin-bottom:10px;}
+  .scala-step p{font-size:14px; color:#5C544A; margin-bottom:16px;}
+  .scala-step .tag{
+    display:inline-block; font-family:'JetBrains Mono', monospace; font-size:10.5px;
+    padding:4px 9px; background:var(--parchment-deep); color:var(--sage);
+    text-transform:uppercase; letter-spacing:0.05em;
+  }
+  .scala-step.future{opacity:0.72;}
+  .scala-arrow{
+    position:absolute; right:-1px; top:50%; transform:translate(50%,-50%);
+    width:22px; height:22px; background:var(--parchment);
+    border:1px solid var(--line); border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:11px; color:var(--corten); z-index:2;
+  }
+  @media (max-width:860px){ .scala-arrow{display:none;} }
+
+  /* ---------- FOOTER ---------- */
+  footer{background:#1c1712; color:#B8AC94; padding:70px 0 40px;}
+  .foot-top{display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:24px; border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:36px;}
+  .foot-brand{font-family:'Gloock', serif; font-size:26px; color:var(--bone);}
+  .foot-brand span{color:var(--coral);}
+  .foot-tag{font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:#8A7F6C; margin-top:6px;}
+  .foot-sign{font-style:italic; font-family:'Gloock', serif; font-size:17px; color:var(--coral); text-align:right;}
+  .foot-bottom{margin-top:28px; font-family:'JetBrains Mono', monospace; font-size:11px; color:#6E6555; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">percorsi<span>·</span>storia</div>
+  <div class="links">
+    <a href="#idea">Idea</a>
+    <a href="#tecnico">Il progetto</a>
+    <a href="#tappe">Le tappe</a>
+    <a href="#percorso">Percorso</a>
+    <a href="#scala">Territorio</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <img src="assets/img/stele-righi-render.webp" alt="Stele Percorsi di Storia, Monumento G.B. Righi, Madonna di Campiglio">
+  <div class="hero-content">
+    <div class="wrap">
+      <div class="hero-eyebrow">un progetto GUSCIO · voci di storia</div>
+      <h1>Percorsi<br>di Storia</h1>
+      <p class="hero-sub">Ogni monumento ha una voce. Un tap sul libro in larice, e la storia di Campiglio si racconta da sola — in ogni lingua, senza app, senza barriere.</p>
+      <div class="hero-meta">
+        <div>Sito pilota<strong>Piazza Righi, Madonna di Campiglio</strong></div>
+        <div>Tecnologia<strong>Tag NFC · soglia zero</strong></div>
+        <div>Ambito<strong>APT Madonna di Campiglio–Pinzolo–Val Rendena</strong></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- IDEA -->
+<section class="idea" id="idea">
+  <div class="wrap idea-grid">
+    <div>
+      <div class="eyebrow">L'idea del progetto</div>
+      <h2 style="color:var(--bone); font-size:clamp(28px,3.6vw,40px); margin-bottom:26px;">Dare voce a ciò che in piazza tutti guardano e nessuno ascolta.</h2>
+      <p class="lead">Campiglio è piena di storia scolpita nella pietra, nel bronzo, nel legno — ma quella storia resta muta per chi non sa dove cercarla, o non può leggere una targa troppo piccola, in una lingua che non conosce.</p>
+      <p>Percorsi di Storia è il formato fisico: una stele in corten, replicabile in ogni comune, con un libro in larice al posto della targa. Voci di Storia è la tecnologia GUSCIO che lo attiva: un tap del telefono, senza app da scaricare, senza account, senza pulsanti da capire. Si chiama soglia zero — e nasce dallo stesso principio del fragile-first: se funziona per chi ha più difficoltà, funziona per chiunque.</p>
+    </div>
+    <div class="manifesto-chain">
+      <span>Ti apre.</span>
+      <span>Ti riconosce.</span>
+      <span>Ti accoglie.</span>
+      <span>Ti informa.</span>
+      <span><em>Ti racconta.</em></span>
+    </div>
+  </div>
+</section>
+
+<!-- TECNICO -->
+<section class="tecnico" id="tecnico">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Il progetto tecnico</div>
+      <h2>Un formato, non un pezzo unico.</h2>
+      <p>Ogni stele nasce identica: corten, libro in larice, tag NFC incassato nella pagina — non nel metallo, per non disturbare il segnale e per rendere il gesto naturale: si legge appoggiando il telefono, come si legge un libro.</p>
+    </div>
+    <div class="tecnico-grid">
+      <div class="blueprint-frame">
+        <img src="assets/img/stele-blueprint.webp" alt="Disegno tecnico della stele Percorsi di Storia">
+      </div>
+      <div>
+        <div class="fisso-var">
+          <div class="fv-card">
+            <h4>Elementi fissi</h4>
+            <ul>
+              <li>Stele in acciaio corten</li>
+              <li>Libro in larice alpino</li>
+              <li>Incisione "Percorsi di Storia"</li>
+              <li>Tag NFC nel legno</li>
+              <li>Basamento in granito grezzo</li>
+            </ul>
+          </div>
+          <div class="fv-card">
+            <h4>Elementi variabili</h4>
+            <ul>
+              <li>Numero del sito</li>
+              <li>Logo dell'ente / Comune</li>
+              <li>Contenuto audio del sito</li>
+              <li>Lingue attive</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TAPPE -->
+<section class="tappe" id="tappe">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Le tappe · Campiglio</div>
+      <h2>Tre luoghi, tre voci.</h2>
+      <p>I primi tre siti pronti per il pilota — ricerca storica completata, in attesa di verifica con il fact-checking di famiglia prima della produzione definitiva.</p>
+    </div>
+  </div>
+  <div class="card-grid">
+
+    <div class="site-card">
+      <div class="img-slot">
+        <img src="assets/img/stele-righi-render.webp" alt="Monumento a G.B. Righi con stele Percorsi di Storia">
+        <div class="site-tag">Sito n.07</div>
+      </div>
+      <div class="site-body">
+        <h3>G.B. Righi</h3>
+        <div class="status">● pronto</div>
+        <p>L'uomo che nel 1874 costruì con le sue mani la strada da Pinzolo a Campiglio, aprendo queste montagne al mondo.</p>
+        <blockquote>"Morì qui vicino, al Colarin, il 16 agosto 1882."</blockquote>
+      </div>
+    </div>
+
+    <div class="site-card">
+      <div class="img-slot placeholder">
+        <span>Foto da confermare<br>Chiesa Santa Maria Antica</span>
+      </div>
+      <div class="site-body">
+        <h3>Santa Maria Antica</h3>
+        <div class="status">● pronto</div>
+        <p>L'ospizio del 1188, il terreno acquistato da Righi nel 1868, la chiesa ricostruita nel 1894–95: l'origine di tutto ciò che Campiglio sarebbe diventata.</p>
+      </div>
+    </div>
+
+    <div class="site-card">
+      <div class="img-slot">
+        <img src="assets/img/guide-alpine-storica.jpg" alt="Gruppo Guide di Campiglio, fotografia d'epoca asburgica">
+        <div class="site-tag">Piazza Righi</div>
+      </div>
+      <div class="site-body">
+        <h3>Guide Alpine</h3>
+        <div class="status">● pronto</div>
+        <p>Molto prima della scultura di Frà Silvio Bottes, gli uomini di Campiglio erano già sulle rocce. Nel 1911 nacque la Società "Soccorso": mutuo aiuto tra le guide, e le prime forme di welfare del paese.</p>
+        <blockquote>"Gruppo Guide di Campiglio · Bergführer von Campiglio"</blockquote>
+        <div class="site-note">Foto d'epoca e ritratti: archivio di famiglia</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PERCORSO -->
+<section class="percorso" id="percorso">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Il percorso</div>
+      <h2 style="color:var(--bone);">La sequenza delle tappe a Campiglio.</h2>
+      <p style="color:#B9AF9C;">Un centro storico stretto, tante storie: il percorso si allunga progressivamente, aggiungendo tappe man mano che la ricerca storica viene completata e verificata.</p>
+    </div>
+    <div class="trail">
+      <div class="stop done">
+        <div class="stop-row"><span class="stop-num">01</span><h4>Chiesa Santa Maria Antica</h4><span class="badge">pronto</span></div>
+        <p>L'origine — l'ospizio del 1188 e la ricostruzione ottocentesca.</p>
+      </div>
+      <div class="stop done">
+        <div class="stop-row"><span class="stop-num">02</span><h4>Monumento G.B. Righi</h4><span class="badge">pronto</span></div>
+        <p>Sito n.07 — l'uomo che ha aperto Campiglio al mondo.</p>
+      </div>
+      <div class="stop done">
+        <div class="stop-row"><span class="stop-num">03</span><h4>Monumento alle Guide Alpine</h4><span class="badge">pronto</span></div>
+        <p>La Società "Soccorso" del 1911 e un secolo di alpinismo.</p>
+      </div>
+      <div class="stop">
+        <div class="stop-row"><span class="stop-num">04</span><h4>Salone Hofer</h4><span class="badge">in ricerca</span></div>
+        <p>Gli affreschi di Gottfried Hofer, sopravvissuti all'incendio del 2007.</p>
+      </div>
+      <div class="stop">
+        <div class="stop-row"><span class="stop-num">05</span><h4>Sasso di Sissi</h4><span class="badge">in ricerca</span></div>
+        <p>L'iscrizione del 1889, sul sentiero da Santa Maria Antica.</p>
+      </div>
+      <div class="stop">
+        <div class="stop-row"><span class="stop-num">06</span><h4>Canalone Miramonti</h4><span class="badge">in ricerca</span></div>
+        <p>Bruno Detassis, la prima Coppa del Mondo in Italia, Stenmark e Tomba.</p>
+      </div>
+      <div class="stop">
+        <div class="stop-row"><span class="stop-num">07</span><h4>La strada vecchia</h4><span class="badge">in ricerca</span></div>
+        <p>Il sentiero SAT "San Vili" — dove tutto è cominciato, nel 1874.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCALA -->
+<section class="scala" id="scala">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Implementazione sul territorio</div>
+      <h2>Un format che cresce con l'ambito APT.</h2>
+      <p>Campiglio è il pilota. Il formato è pensato fin dall'inizio per estendersi, cambiando solo due elementi per ogni nuova tappa: numero del sito e logo dell'ente locale.</p>
+    </div>
+    <div class="scala-grid">
+      <div class="scala-step">
+        <div class="lvl">Fase 1 — in corso</div>
+        <h4>Madonna di Campiglio</h4>
+        <p>7 tappe nel centro storico, 3 già pronte per la produzione pilota.</p>
+        <span class="tag">Attivo</span>
+        <div class="scala-arrow">→</div>
+      </div>
+      <div class="scala-step future">
+        <div class="lvl">Fase 2 — successiva</div>
+        <h4>Pinzolo</h4>
+        <p>Danza Macabra di San Vigilio, Monumento al Moleta, il cannone del cimitero.</p>
+        <span class="tag">Da avviare</span>
+        <div class="scala-arrow">→</div>
+      </div>
+      <div class="scala-step future">
+        <div class="lvl">Fase 3 — visione</div>
+        <h4>Via delle Valli</h4>
+        <p>Da Campiglio al Lago d'Idro: Val Rendena, Giudicarie, Valle del Chiese.</p>
+        <span class="tag">Lungo termine</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <div class="foot-brand">guscio<span>.ai</span></div>
+        <div class="foot-tag">una tecnologia · infinite forme · qualsiasi oggetto</div>
+      </div>
+      <div class="foot-sign">La sicurezza è un atto d'amore.</div>
+    </div>
+    <div class="foot-bottom">
+      <span>Percorsi di Storia — repository di progetto</span>
+      <span>Madonna di Campiglio · Val Rendena · Trentino</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
